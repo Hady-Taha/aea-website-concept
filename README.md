@@ -4,7 +4,7 @@ A proposed website for American Egyptian Academy (الأكاديمية الأم�
 built as a concept to present to the academy's management. **It is not the academy's official
 website.**
 
-Live preview: <https://hady-taha.github.io/aea-website-concept/>
+Live preview: <https://hady-taha.com/aea-website-concept/>
 
 - Arabic-first, right-to-left, responsive from phone to desktop
 - Vue 3, Vite, Tailwind CSS 4, GSAP with ScrollTrigger (plain JavaScript)
