@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AEA website showcase: stage</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      @font-face {
+        font-family: 'Alexandria';
+        src: url('/__fonts/alexandria-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        unicode-range: U+0000-00FF, U+2000-206F, U+2122;
+      }
+      @font-face {
+        font-family: 'Alexandria';
+        src: url('/__fonts/alexandria-arabic-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+      }
+
+      :root {
+        --ink: #0b1f4b;
+        --deep: #060f26;
+        --flag: #c8102e;
+        --gold: #ffc53d;
+        --paper: #f4f7fd;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ink);
+        font-family: 'Alexandria', sans-serif;
+        color: #fff;
+      }
+
+      .layer {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* Titles, captions and the drawn pointer never get in the way of the real mouse. */
+      #intro,
+      #caption,
+      #mobile-copy,
+      #outro,
+      #cursor,
+      #fade {
+        pointer-events: none;
+      }
+
+      #bg {
+        background:
+          radial-gradient(circle, rgb(255 255 255 / 0.085) 1.6px, transparent 1.9px) 0 0 / 30px 30px,
+          radial-gradient(1500px 900px at 28% 18%, #173676 0%, #0b1f4b 52%, #07153a 100%);
+      }
+
+      /* The world holds the browser window and the phones; the camera moves over it. */
+      #world {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        transform-origin: 0 0;
+      }
+
+      iframe {
+        display: block;
+        border: 0;
+        background: #fff;
+      }
+
+      .window {
+        position: absolute;
+        left: -720px;
+        top: -473px;
+        width: 1440px;
+        height: 946px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow:
+          0 0 0 3px var(--deep),
+          -16px 16px 0 3px var(--flag),
+          0 60px 120px rgb(0 0 0 / 0.45);
+      }
+
+      .window-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        height: 46px;
+        padding: 0 20px;
+        background: #e6edfa;
+        border-bottom: 3px solid var(--deep);
+      }
+
+      .window-bar i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2.5px solid var(--deep);
+      }
+
+      .window-bar i:nth-child(1) {
+        background: var(--flag);
+      }
+      .window-bar i:nth-child(2) {
+        background: var(--gold);
+      }
+      .window-bar i:nth-child(3) {
+        background: #fff;
+      }
+
+      .window-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 20px 5px 14px;
+        border-radius: 999px;
+        background: #fff;
+        border: 2px solid rgb(11 31 75 / 0.16);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .window-title img {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+      }
+
+      .window iframe {
+        width: 1440px;
+        height: 900px;
+      }
+
+      .phone {
+        position: absolute;
+        width: 414px;
+        height: 868px;
+        padding: 12px;
+        border-radius: 56px;
+        background: var(--deep);
+        box-shadow:
+          -14px 14px 0 0 var(--gold),
+          0 50px 100px rgb(0 0 0 / 0.4);
+      }
+
+      .phone iframe {
+        width: 390px;
+        height: 844px;
+        border-radius: 44px;
+      }
+
+      #phoneA {
+        left: 803px;
+        top: -404px;
+      }
+
+      #phoneB {
+        left: 1283px;
+        top: -464px;
+      }
+
+      /* --- Text ------------------------------------------------------- */
+      .bubble {
+        position: relative;
+        display: inline-block;
+        border-radius: 26px;
+        border: 3px solid var(--deep);
+        background: #fff;
+        color: var(--ink);
+        font-weight: 700;
+        box-shadow: -8px 8px 0 0 var(--gold);
+      }
+
+      .bubble::after {
+        content: '';
+        position: absolute;
+        left: 38px;
+        bottom: -13px;
+        width: 20px;
+        height: 20px;
+        background: inherit;
+        border-right: 3px solid var(--deep);
+        border-bottom: 3px solid var(--deep);
+        border-bottom-right-radius: 5px;
+        transform: rotate(45deg);
+      }
+
+      .bubble.gold {
+        background: var(--gold);
+        box-shadow: -6px 6px 0 0 var(--deep);
+      }
+
+      #intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        text-align: center;
+      }
+
+      .plate {
+        padding: 18px 22px;
+        border-radius: 30px;
+        background: #fff;
+        border: 3px solid var(--deep);
+        box-shadow: -12px 12px 0 0 var(--flag);
+      }
+
+      .plate img {
+        display: block;
+        height: 150px;
+      }
+
+      #intro h1 {
+        margin-top: 62px;
+        font-size: 92px;
+        line-height: 1.3;
+        font-weight: 800;
+      }
+
+      #intro .sub {
+        margin-top: 10px;
+        font-size: 34px;
+        font-weight: 500;
+        color: rgb(255 255 255 / 0.78);
+      }
+
+      #intro .bubble {
+        margin-top: 46px;
+        padding: 12px 30px;
+        font-size: 28px;
+        transform-origin: 48px 100%;
+      }
+
+      #caption {
+        position: absolute;
+        left: 92px;
+        bottom: 84px;
+        padding: 18px 32px;
+        font-size: 32px;
+        line-height: 1.25;
+        transform-origin: 48px 100%;
+        opacity: 0;
+      }
+
+      #mobile-copy {
+        position: absolute;
+        left: 120px;
+        top: 50%;
+        width: 470px;
+        opacity: 0;
+      }
+
+      #mobile-copy .bubble {
+        padding: 10px 26px;
+        font-size: 26px;
+      }
+
+      #mobile-copy h2 {
+        margin-top: 44px;
+        font-size: 82px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      #mobile-copy .note {
+        margin-top: 30px;
+        font-size: 27px;
+        line-height: 1.55;
+        color: rgb(255 255 255 / 0.76);
+      }
+
+      #outro {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 38px;
+        opacity: 0;
+      }
+
+      #outro .plate {
+        padding: 10px 14px;
+        border-radius: 22px;
+        box-shadow: -8px 8px 0 0 var(--flag);
+      }
+
+      #outro .plate img {
+        height: 92px;
+      }
+
+      #outro h2 {
+        font-size: 58px;
+        line-height: 1.3;
+        font-weight: 800;
+      }
+
+      #outro .note {
+        margin-top: 2px;
+        font-size: 27px;
+        font-weight: 500;
+        color: rgb(255 255 255 / 0.78);
+        text-align: right;
+      }
+
+      #cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        opacity: 0;
+      }
+
+      #cursor svg {
+        position: absolute;
+        left: -5px;
+        top: -3px;
+        width: 40px;
+        height: 40px;
+        filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.35));
+      }
+
+      #ripple {
+        position: absolute;
+        left: -34px;
+        top: -34px;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 4px solid var(--gold);
+        opacity: 0;
+      }
+
+      #fade {
+        background: var(--ink);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg" class="layer"></div>
+
+    <div id="world">
+      <div id="browser" class="window">
+        <div class="window-bar">
+          <i></i><i></i><i></i>
+          <div class="window-title" dir="rtl" lang="ar">
+            <img src="/favicon.png" alt="" />
+            الأكاديمية الأمريكية المصرية
+          </div>
+        </div>
+        <iframe id="desk" title="Desktop site"></iframe>
+      </div>
+      <div id="phoneA" class="phone"><iframe id="mobA" title="Mobile site"></iframe></div>
+      <div id="phoneB" class="phone"><iframe id="mobB" title="Mobile site"></iframe></div>
+    </div>
+
+    <div id="intro" class="layer">
+      <div class="plate" data-in><img src="/__brand/logo-light.png" alt="" /></div>
+      <h1 data-in dir="rtl" lang="ar">الأكاديمية الأمريكية المصرية</h1>
+      <p class="sub" data-in>American Egyptian Academy</p>
+      <p class="bubble gold" data-in>Website concept</p>
+    </div>
+
+    <p id="caption" class="bubble"></p>
+
+    <div id="mobile-copy">
+      <p class="bubble gold">Mobile</p>
+      <h2>Made for the phone first.</h2>
+      <p class="note">The same content in a thumb-friendly layout, with call and nearest-branch buttons always in reach.</p>
+    </div>
+
+    <div id="outro">
+      <div class="plate"><img src="/__brand/logo-light.png" alt="" /></div>
+      <div>
+        <h2 dir="rtl" lang="ar">الأكاديمية الأمريكية المصرية</h2>
+        <p class="note">Website concept, 2026</p>
+      </div>
+    </div>
+
+    <div id="cursor">
+      <div id="ripple"></div>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 2.5 19.5 13l-7 1.4-3.6 6.3Z" fill="#fff" stroke="#060f26" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div id="fade" class="layer"></div>
+
+    <script type="module" src="./stage.js"></script>
+  </body>
+</html>

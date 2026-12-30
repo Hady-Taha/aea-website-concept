@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Navy, red and white come from the academy's flag logo; gold from the
+   graduation sashes. Everything is drawn like a sticker: ink outline,
+   hard offset shadow (offset to the left because the page reads RTL).
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0b1f4b;
+  --color-ink-2: #15306c;
+  --color-slate: #46557a;
+  --color-flag: #c8102e;
+  --color-flag-dark: #a50d26;
+  --color-paper: #f4f7fd;
+  --color-sky: #dce8ff;
+  --color-gold: #ffc53d;
+  --color-blush: #ffe3e6;
+
+  --font-display: 'Alexandria Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+
+  --shadow-hard: -6px 6px 0 0 var(--color-ink);
+  --shadow-hard-sm: -4px 4px 0 0 var(--color-ink);
+  --shadow-hard-gold: -6px 6px 0 0 var(--color-gold);
+  --shadow-hard-flag: -6px 6px 0 0 var(--color-flag);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-flag);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  /* Sections only receive focus from in-page navigation; no ring around a whole section. */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
+  }
+
+  /* --- Sticker surfaces ------------------------------------------ */
+  .sticker {
+    @apply rounded-[1.75rem] border-[2.5px] border-ink bg-white shadow-hard;
+  }
+
+  .photo-frame {
+    @apply overflow-hidden rounded-[1.75rem] border-[2.5px] border-ink bg-sky shadow-hard;
+  }
+
+  .photo-frame img {
+    @apply block h-full w-full object-cover;
+  }
+
+  /* --- Buttons: they press into their own shadow ------------------- */
+  .btn {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-2xl border-[2.5px] border-ink px-6 py-3 text-center font-display text-base leading-tight font-bold shadow-hard-sm;
+    transition:
+      transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.16s ease;
+  }
+
+  .btn:hover {
+    transform: translate(-2px, 2px);
+    box-shadow: -2px 2px 0 0 var(--color-ink);
+  }
+
+  .btn:active {
+    transform: translate(-4px, 4px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+
+  .btn-primary {
+    @apply bg-flag text-white;
+  }
+
+  .btn-primary:hover {
+    @apply bg-flag-dark;
+  }
+
+  .btn-light {
+    @apply bg-white text-ink;
+  }
+
+  .btn-light:hover {
+    @apply bg-sky;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-ink;
+  }
+
+  .btn-ink {
+    @apply bg-ink text-white;
+  }
+
+  .btn-sm {
+    @apply min-h-[2.75rem] rounded-xl px-4 py-2 text-sm;
+  }
+
+  /* --- Speech bubbles: the site's signature shape ------------------- */
+  .bubble {
+    @apply relative rounded-[1.4rem] border-[2.5px] border-ink bg-white shadow-hard-sm;
+  }
+
+  .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -0.62rem;
+    inset-inline-start: 1.75rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    background: inherit;
+    border-right: 2.5px solid var(--color-ink);
+    border-bottom: 2.5px solid var(--color-ink);
+    border-bottom-right-radius: 0.3rem;
+    transform: rotate(45deg);
+  }
+
+  .bubble-tail-end::after {
+    inset-inline-start: auto;
+    inset-inline-end: 1.75rem;
+  }
+
+  /* A thought that never gets said: dashed outline, no tail, no weight. */
+  .thought {
+    @apply rounded-[1.4rem] border-[2.5px] border-dashed border-ink/35 bg-transparent;
+  }
+
+  /* --- Small pieces -------------------------------------------------- */
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-sm leading-tight font-semibold;
+  }
+
+  .icon-tile {
+    @apply grid size-12 shrink-0 place-items-center rounded-2xl border-[2.5px] border-ink;
+  }
+
+  /* Heading lines are revealed from behind a mask. The padding keeps Arabic
+     marks (shadda, dots) from being clipped by the mask. */
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+  }
+
+  .line > span {
+    display: inline-block;
+  }
+
+  /* Sideways strips scroll by touch; their scrollbar would only add a stray line. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dots {
+    background-image: radial-gradient(circle, rgb(11 31 75 / 0.16) 1.5px, transparent 1.6px);
+    background-size: 22px 22px;
+  }
+
+  .stripes {
+    background: repeating-linear-gradient(
+      180deg,
+      var(--color-flag) 0 0.5rem,
+      #fff 0.5rem 1rem
+    );
+  }
+
+  /* --- Form fields ---------------------------------------------------- */
+  .field {
+    @apply block w-full rounded-xl border-[2.5px] border-ink bg-white px-4 py-3 text-base text-ink;
+    min-height: 3.25rem;
+  }
+
+  .field::placeholder {
+    color: rgb(70 85 122 / 0.75);
+  }
+
+  .field:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-flag bg-blush;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

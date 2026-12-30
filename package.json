@@ -1,0 +1,26 @@
+{
+  "name": "american-egyptian-academy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Concept website for American Egyptian Academy (AEA) — Vue 3, Vite, Tailwind CSS, GSAP.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^6.0.1",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "gsap": "^3.15.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}

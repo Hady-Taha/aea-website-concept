@@ -1,0 +1,14 @@
+{
+  "name": "aea-showcase-video",
+  "private": true,
+  "type": "module",
+  "description": "Renders the silent showcase video from the built website, frame by frame.",
+  "scripts": {
+    "render": "node render.mjs",
+    "render:30": "node render.mjs --cut short --sound",
+    "stills": "node render.mjs --fps 20 --stills 2,6,9,13,19,24,30,37,42,48,55"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

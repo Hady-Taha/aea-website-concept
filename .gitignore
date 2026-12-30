@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+.DS_Store
+.claude
+
+# Rendered videos and check frames (large; rebuild with `npm run render` in video/).
+video/out
+
+# Raw research material (original photos and screenshots). The site only uses the
+# optimized copies in src/assets/images.
+src/assets/source/*
+!src/assets/source/README.md
